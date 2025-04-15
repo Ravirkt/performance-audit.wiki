@@ -1,5 +1,7 @@
 Gekozen website: https://www.demix.nl/almere/
 
+# Lighthouse test op mobiel
+
 Lighthouse test eisen:
 - clear storage aan
 - Throttling op default
@@ -7,16 +9,15 @@ Lighthouse test eisen:
 
 ![Screenshot 2025-04-15 at 10 08 17](https://github.com/user-attachments/assets/b9c6fb90-00ac-44c4-9e0e-30cd1b748f46)
 
-Diagnostics
+## Diagnostics (Gevonden fouten)
 
-Problemen:
-- Largest Contentful Paint element (6,790 ms)
+Largest Contentful Paint element (6,790 ms)
  - Dit geeft aan dat dit de grootste LCP is in de pagina. In dit geval is het een carrousel met images.
 
-- Avoid large layout shifts 
+Avoid large layout shifts 
  - Dit geeft aan dat er verschuivingen zijn in de layout bijvoorbeeld dat elementen van positie veranderen. Dit gaat over de pijl-icon en de tekst in de carrousel. 
 
-- Serve images in next-gen formats 
+Serve images in next-gen formats 
  - Dit betekend dat er images zijn die een ouderwetse afbeeldingformat hebben bijvoorbeeld PNG of JPEG. Je kan inplaats van deze oudere formaten de WEBP gebruiken.
 
 - Eliminate render-blocking resources
@@ -75,4 +76,48 @@ Dit kan je verbeteren door:
 - Lazy loading voor afbeeldingen ([info](https://web.dev/articles/browser-level-image-lazy-loading))
 - Afbeeldingen comprimeren ([info](https://web.dev/articles/use-imagemin-to-compress-images))
 - [meer opties](https://developer.chrome.com/docs/lighthouse/performance/uses-optimized-images?utm_source=lighthouse&utm_medium=devtools&hl=nl)
+
+----------------------------
+Preload Largest Contentful Paint image (info)
+Dit betekend dat de LCP element van te voren ingeladen moet worden om LCP te verbeteren.
+
+In het geval van de website is dit de carrousel met images in de hero-section.
+
+Dit kan je verbeteren door:
+- preload toevoegen in de head: <link rel="preload" as="image" href="image".>
+
+
+Minify CSS (info)
+Dit betekend dat je de css files kunt verkleinen om prestaties te verbeteren ([info](https://developer.chrome.com/docs/lighthouse/performance/unminified-css?utm_source=lighthouse&utm_medium=devtools&hl=nl))
+Dit kan je verbeteren door:
+- Styling die overeenkomt met bepaalde selectors kun je samenvoegen
+
+/* fout */
+h1 {
+  background-color: #000000;
+}
+h2 {
+  background-color: #000000;
+}
+
+/* goed */
+h1,
+h2 {
+  background-color: #000000;
+}
+
+Minify JavaScript ([info](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript?utm_source=lighthouse&utm_medium=devtools&hl=nl))
+Dit betekend je de javascript files kunt verkleinen door bijvoorbeeld witregels, spaties en onnodige code te verwijderen.
+
+Dit kan je verbeteren door:
+- witruimte verwijderen
+- Onnodige code verwijderen
+- Gebruik maken van een compressie tool zoals Terser
+
+Properly size images ([info](https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images?utm_source=lighthouse&utm_medium=devtools&hl=nl))
+Dit betekend dat bepaalde of alle afbeeldingen niet de juiste grootte hebben. bijvoorbeeld als je een image gebruikt van 200px en je het op de website gebruikt op 100px. Voor betere performance is het beter om de juiste image formaten te gebruiken.
+
+Dit kan je verbeteren door:
+- Het gebruik van SVG's voor bepaalde images
+- Gebruik geen images van groottes die je niet gebruikt
 
