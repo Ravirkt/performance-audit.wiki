@@ -183,4 +183,5 @@ Lighthouse test eisen:
 
 ![Screenshot 2025-04-15 at 17 53 41](https://github.com/user-attachments/assets/843727a8-ce51-4527-bf3b-c55593d0e215)
 
-Zoals te zien is op de desktop de First Contentful Paint een snellere laadtijd
+Zoals te zien is op de desktop de performance flink verbetert. Elke metric vergeleken met die van mobiel is aanzienlijk verbetert.
+
