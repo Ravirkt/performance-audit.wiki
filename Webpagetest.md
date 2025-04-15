@@ -13,11 +13,11 @@ Avoid an excessive DOM size
 - Er is te zien dat er een heleboel css en javascript files zijn die moeten worden ingeladen. Hier zou je dus de styling kunnen minimaliseren.
 
 Preload Largest Contentful Paint image
-De image in de carrousel zou je kunnen preloaden. Zoals te zien is de afstand van nummer 5 dat is de carrousel en de 6 dit is de rest van de html groot.
+- De image in de carrousel zou je kunnen preloaden. Zoals te zien is de afstand van nummer 5 dat is de carrousel en de 6 dit is de rest van de html groot.
 
 Serve images in next-gen formats
-Er is te zien dat bij nummer 50 t/m 52 er png en jpg images worden gebruikt. Het duurt ook best lang voor het inladen.
+- Er is te zien dat bij nummer 50 t/m 52 er png en jpg images worden gebruikt. Het duurt ook best lang voor het inladen.
 
 Preconnect to required origins
-Bij nummer 64 tot ongeveer 90 zie je dat er veel van derde partijen tussen zitten. ook is te zien dat er lange wachttijd voor het inladen.
+- Bij nummer 64 tot ongeveer 90 zie je dat er veel van derde partijen tussen zitten. ook is te zien dat er lange wachttijd voor het inladen.
 
