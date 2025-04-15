@@ -86,7 +86,7 @@ In het geval van de website is dit de carrousel met images in de hero-section.
 Dit kan je verbeteren door:
 - preload toevoegen in de head: <link rel="preload" as="image" href="image".>
 
-
+----------------------------
 Minify CSS (info)
 Dit betekend dat je de css files kunt verkleinen om prestaties te verbeteren ([info](https://developer.chrome.com/docs/lighthouse/performance/unminified-css?utm_source=lighthouse&utm_medium=devtools&hl=nl))
 Dit kan je verbeteren door:
@@ -106,6 +106,7 @@ h2 {
   background-color: #000000;
 }
 
+----------------------------
 Minify JavaScript ([info](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript?utm_source=lighthouse&utm_medium=devtools&hl=nl))
 Dit betekend je de javascript files kunt verkleinen door bijvoorbeeld witregels, spaties en onnodige code te verwijderen.
 
@@ -114,6 +115,7 @@ Dit kan je verbeteren door:
 - Onnodige code verwijderen
 - Gebruik maken van een compressie tool zoals Terser
 
+----------------------------
 Properly size images ([info](https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images?utm_source=lighthouse&utm_medium=devtools&hl=nl))
 Dit betekend dat bepaalde of alle afbeeldingen niet de juiste grootte hebben. bijvoorbeeld als je een image gebruikt van 200px en je het op de website gebruikt op 100px. Voor betere performance is het beter om de juiste image formaten te gebruiken.
 
@@ -121,3 +123,64 @@ Dit kan je verbeteren door:
 - Het gebruik van SVG's voor bepaalde images
 - Gebruik geen images van groottes die je niet gebruikt
 
+----------------------------
+## Passed audits
+
+Defer offscreen images
+Images buiten de viewport worden pas ingeladen als het nodig is. Dit kan dan gaan over bijvoorbeeld images in een carrousel of images onder de huidige sectie waarop je nu kijkt.
+
+Hoe kan je dit toepassen:
+- Je kan gebruik maken van de amp-img tag
+- [je hebt een loading tag die je in je img kan zetten](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading)  
+
+Enable text compression (info)
+textuele resources kun je voor performance compressen
+
+initial server response time was short (info)
+Dit is de tijd die de browser van een gebruik nodig heeft om de eerste byte van de pagina inhoud te ontvangen, nadat het verzoek is gedaan.
+
+Avoid multiple page redirects
+Deze snap ik niet echt
+
+Use HTTP/2
+Dit is de verbeterde versie van HTTP/1 ([info](https://developer.chrome.com/docs/lighthouse/best-practices/uses-http2?utm_source=lighthouse&utm_medium=devtools&hl=nl))
+
+Use video formats for animated content ([info](https://developer.chrome.com/docs/lighthouse/performance/efficient-animated-content?utm_source=lighthouse&utm_medium=devtools&hl=nl))
+Als je voor video's geen geanimeerde gifs gebruikt maar videos van MPEG4 of WEBM format gebruikt
+
+Remove duplicate modules in JavaScript bundles (info)
+Als je bijvoorbeeld in je head links hebt van externe libarys en dat je er meerdere hebt maar de link is een andere versie, terwijl 1 link gewoon alle functionaliteiten biedt. Je hoeft ze dus niet alle drie mee te nemen.
+
+
+Avoid serving legacy JavaScript to modern browsers ([info](https://web.dev/articles/codelab-serve-modern-code?utm_source=lighthouse&utm_medium=devtools))
+Als je gebruik maakt van oudere javascript features terwijl veel overbodig zijn voor moderne browsers.
+
+Avoids document.write()
+gebruik van deze javascript functie kan de weergave van de pagina inhoud vertragen en is niet gunstig voor gebruikers met langzame verbinding.
+
+Image elements have explicit width and height
+Dat elke image een height en een width heeft zodat layout shifts kunnen worden beperkt en CLS kan worden verhoogt.
+
+Has a <meta name="viewport"> tag with width or initial-scale
+Dat je deze tag hebt in je head hebt staan met een with of scale.
+
+Page didn't prevent back/forward cache restoration([info](https://developer.chrome.com/docs/lighthouse/performance/bf-cache?utm_source=lighthouse&utm_medium=devtools&hl=nl))
+
+---------------------------------
+
+# Lighthouse test op desktop
+
+Lighthouse test eisen:
+- clear storage aan
+- Throttling op default
+- test voor desktop
+
+![Screenshot 2025-04-15 at 17 43 53](https://github.com/user-attachments/assets/e8c05b1b-42b1-438d-9c1e-f71700c4dc32)
+
+----------------------------------
+
+![Screenshot 2025-04-15 at 17 53 47](https://github.com/user-attachments/assets/382b5c99-051f-4d0b-bdda-ea09b42b82d4)
+
+![Screenshot 2025-04-15 at 17 53 41](https://github.com/user-attachments/assets/843727a8-ce51-4527-bf3b-c55593d0e215)
+
+Zoals te zien is op de desktop de First Contentful Paint een snellere laadtijd
