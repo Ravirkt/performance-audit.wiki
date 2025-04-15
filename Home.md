@@ -40,4 +40,30 @@ Hier wordt de script gelijk ingeladen en uitgevoerd.
 In de pagina die ik onderzoek krijg ik deze melding wegens externe derde partijen waaronder google fonts, jquery
 
 Avoid an excessive DOM size ([info](https://developer.chrome.com/docs/lighthouse/performance/dom-size?utm_source=lighthouse&utm_medium=devtools&hl=nl))
-- Dit betekend dat je 
+- Dit betekend dat de website een te grote DOM structuur heeft. De website heeft dus teveel elementen. Bijvoorbeeld een blog met waarin je een lijst hebt van een heleboel artikelen.
+
+Je zou dit kunnen verbeteren door:
+- Als je website een grote hoeveel artikelen of producten heeft, kun je lazy loading gebruiken. Dit zorgt ervoor dat de elementen alleen worden opgehaald zodra ze nodig zijn.
+- Als je een grote DOM-tree hebt en dan ook nog complexe styling, bijvoorbeeld animaties en effecten. Dit kan de weergaven en interactie van de pagina ook vertragen.
+- Niet gebruiken van algemene queryselectors is javascript, waarbij je bijvoorbeeld alle "li" ophaalt.
+
+
+Minimize main-thread work ([info](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown?utm_source=lighthouse&utm_medium=devtools&hl=nl))
+Deze melding betekent dat er veel tijd wordt besteedt aan het inladen van de main elementen voor het inladen van de pagina (css , javascript, html, renderen van de pagina etc..)
+
+In de website die ik onderzoek wordt er aangegeven dat er veel tijd wordt besteedt aan het parsen, compilen en uitvoeren van de javascript.
+
+Dit kan je verbeteren door:
+- In de pagina kan je bijvoorbeeld javascript functionaliteiten hebben die je niet nodig hebt op het begin van de pagina. het wordt wel allemaal opgehaald. Je zou dus beter de javascript voor functionaliteiten die nog niet nodig zijn pas inladen zodra ze nodig zijn. ([info](https://web.dev/articles/reduce-javascript-payloads-with-code-splitting)) 
+- Minder complexe styling gebruiken
+- Het verminderen van de complexiteit van paint areas ([info](https://web.dev/articles/simplify-paint-complexity-and-reduce-paint-areas)).
+
+Preconnect to required origins
+Dit betekend dat het handig is om van te voren verbinding te maken met externe derde partijen zoals google fonts en libraries.
+
+De pagina die ik onderzoek krijgt deze melding voor "googletagmanager"
+
+Dit kan je verbeteren door:
+- Gebruik te maken van de preconnect ([info](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect?utm_source=lighthouse&utm_medium=devtools&hl=nl))
+
+<link rel=preconnect>
