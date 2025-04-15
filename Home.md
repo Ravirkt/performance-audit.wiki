@@ -49,7 +49,7 @@ Je zou dit kunnen verbeteren door:
 
 
 Minimize main-thread work ([info](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown?utm_source=lighthouse&utm_medium=devtools&hl=nl))
-Deze melding betekent dat er veel tijd wordt besteedt aan het inladen van de main elementen voor het inladen van de pagina (css , javascript, html, renderen van de pagina etc..)
+- Deze melding betekent dat er veel tijd wordt besteedt aan het inladen van de main elementen voor het inladen van de pagina (css , javascript, html, renderen van de pagina etc..)
 
 In de website die ik onderzoek wordt er aangegeven dat er veel tijd wordt besteedt aan het parsen, compilen en uitvoeren van de javascript.
 
@@ -67,3 +67,12 @@ Dit kan je verbeteren door:
 - Gebruik te maken van de preconnect ([info](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect?utm_source=lighthouse&utm_medium=devtools&hl=nl))
 
 <link rel=preconnect>
+
+Efficiently encode images (info)
+- Dit betekent dat de alle of bepaalde images geoptimaliseerd kunnen worden. De lighthouse test compressed de de afbeeldingen in op 85 en vergelijkt het met de huidige staat. Als het de besparing meer dan 4kib is krijg je deze melding dat je images hebt die je kunt optimaliseren.
+
+Dit kan je verbeteren door:
+- Lazy loading voor afbeeldingen ([info](https://web.dev/articles/browser-level-image-lazy-loading))
+- Afbeeldingen comprimeren ([info](https://web.dev/articles/use-imagemin-to-compress-images))
+- [meer opties](https://developer.chrome.com/docs/lighthouse/performance/uses-optimized-images?utm_source=lighthouse&utm_medium=devtools&hl=nl)
+
