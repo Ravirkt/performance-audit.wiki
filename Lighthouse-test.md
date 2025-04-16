@@ -28,7 +28,7 @@ hoe zou je dit kunnen versnellen:
 
 - Defer of async gebruiken bij je javascript file zodat deze pas wordt ingeladen wanneer de zodra de pagina is ingeladen.
 
-- je kan met css ook preload gebruiken in de <link>. Als je de belangrijke css inline in de html hebt kun je vervolgens preload in de stylesheet zetten voor de minder belangrijke css.
+- je kan met css ook preload gebruiken in de <link>. Als je de belangrijke css inline in de html hebt kun je vervolgens preload in de stylesheet zetten voor de minder belangrijke css.([info](https://developer.chrome.com/docs/lighthouse/performance/render-blocking-resources?utm_source=lighthouse&utm_medium=devtools&hl=nl))
 
 <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 
